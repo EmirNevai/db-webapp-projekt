@@ -1,10 +1,15 @@
 import streamlit as st
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 def main():
     st.title('Student Management System')
 
     conn = st.connection("postgresql", type="sql")
+
+    # Show the success message from the previous run (st.rerun() would otherwise discard it)
+    if "success_message" in st.session_state:
+        st.success(st.session_state.pop("success_message"))
 
     # Display existing students
     st.header('Current Students')
@@ -23,17 +28,24 @@ def main():
 
         if submitted:
             if first_name and last_name and email and student_number:
-                with conn.session as s:
-                    s.execute(
-                        text("""
-                            INSERT INTO students (first_name, last_name, email, student_number)
-                            VALUES (:p1, :p2, :p3, :p4)
-                        """),
-                        {"p1": first_name, "p2": last_name, "p3": email, "p4": student_number}
-                    )
-                    s.commit()
-                st.success(f"Successfully added student: {first_name} {last_name}")
-                st.rerun()
+                try:
+                    with conn.session as s:
+                        s.execute(
+                            text("""
+                                INSERT INTO students (first_name, last_name, email, student_number)
+                                VALUES (:p1, :p2, :p3, :p4)
+                            """),
+                            {"p1": first_name, "p2": last_name, "p3": email, "p4": student_number}
+                        )
+                        s.commit()
+                except IntegrityError:
+                    # e.g. a UNIQUE constraint is violated
+                    st.error(f"Student number {student_number} already exists")
+                except Exception as e:
+                    st.error(f"Error while saving: {e}")
+                else:
+                    st.session_state["success_message"] = f"Successfully added student: {first_name} {last_name}"
+                    st.rerun()
             else:
                 st.error("Please fill in all fields")
 
