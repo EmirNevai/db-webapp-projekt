@@ -5,7 +5,7 @@
 
 ## Projektidee
 
-- In der Kultur von CS:GO bzw. CS:GO 2 haben Benutzer grosse Freude, die virtuellen Skins zu gewinnen  oder zu kaufen. Der Preis für einen Skin kann bis zu einer Million Dollar hochgehen. Die vorliegende App wurde entwickelt, um den Benutzerinnen und Benutzern zu ermöglichen, ausserhalb des Steam Marketplace mit diesen Skins zu handeln.
+Im CS:GO- bzw. CS:GO-2-Community haben Benutzer grosse Freude, die virtuellen Skins zu gewinnen  oder zu kaufen. Der Preis für einen Skin kann bis zu einer Million Dollar hochgehen. Die vorliegende App wurde entwickelt, um den Benutzerinnen und Benutzern zu ermöglichen, ausserhalb des Steam Marketplace mit diesen Skins zu handeln.
 
 ## ER Modell
 
@@ -17,25 +17,39 @@ Account:
 5. **`kontostand`**
 
 Skins:
-> **TODO:** Hier kommen noch die entsprechenden Attributen dazu.
+1. **`skin_id`**
+2. **`name`**
+3. **`waffe_id`**
+4. **`seltenheit_id`**
+5. **`min_float`**
+6. **`max_float`**
+7. **`stattrak`**
+8. **`souvenir`**
+9. **`bild_url`**
+
+Seltenheit:
+1. **`seltenheit_id`**
+2. **`name`**
+3. **`farbe`**
+
+Waffe:
+1. **`waffe_id`**
+2. **`name`**
+3. **`kategorie`**
 
 Inventar:
 1. **`inventar_id`**
-2. **`account_id`**
-3. **`skin_id`**
-4. **`float_value`**
-5. **`is_stattrak`**
-6. **`is_souvenir`**
+2. **`skin_id`**
+3. **`float_value`**
+4. **`is_stattrak`**
+5. **`is_souvenir`**
 
 Angebote:
 1. **`angebot_id`**
-2. **`inventar_id`**
-3. **`kaeufer_id`**
-4. **`verkaeufer_id`**
-5. **`preis`**
-6. **`status`**
-7. **`erstellt_am`**
-8. **`verkauft_am`**
+2. **`preis`**
+3. **`status`**
+4. **`erstellt_am`**
+5. **`verkauft_am`**
 
 ![ER-Design Mini Projekt](er-design.png "ER-Design Mini Projekt")
 
