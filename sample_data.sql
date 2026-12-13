@@ -188,11 +188,12 @@ INSERT INTO skin (skin_id, name, waffe_id, seltenheit_id, min_float, max_float, 
     ('skin-6d3d5d849392', 'Galil AR | Grey Smoke', 'weapon_galilar', 'rarity_common_weapon', 0, 0.6, FALSE, TRUE, 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL2n5rp8SNJ0OGha6xSIvycHGWvw_lJt-BlRiWyhyIrujqNjsH9dimTZgAmCMMhRuEL5xCxkNa0Pum3sgzX3osWyH362ixL7HlqtehUT-N7rUWzKN8P');
 
 INSERT INTO account (account_id, benutzername, passwort, email, kontostand) VALUES
-    (1, 'emir_trader',  '$2b$12$beispielhashAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', 'emir@example.com',   5200.00),
-    (2, 'skinqueen',    '$2b$12$beispielhashBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB', 'queen@example.com',  1350.50),
-    (3, 'awp_god',      '$2b$12$beispielhashCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC', 'awp@example.com',    8900.00),
-    (4, 'silver_elite', '$2b$12$beispielhashDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD', 'silver@example.com',   42.10),
-    (5, 'knife_hunter', '$2b$12$beispielhashEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE', 'hunter@example.com',  760.00);
+    (1, 'test',  'test', 'emir@example.com',   5200.00),
+    (2, 'skinqueen',    'qwerty', 'queen@example.com',  1350.50),
+    (3, 'awp_god',      'abcdef', 'awp@example.com',    8900.00),
+    (4, 'silver_elite', '1a2b3c4d', 'silver@example.com',   42.10),
+    (5, 'knife_hunter', 'passwort', 'hunter@example.com',  760.00),
+    (6, 'emir_trader', '1234567890', 'test@example.com', 1459.00);
 
 INSERT INTO inventar (inventar_id, skin_id, float_value, is_stattrak, is_souvenir) VALUES
     (1,  'skin-9197715f9f3f', 0.12345, FALSE, FALSE),  -- AK-47 | Aphrodite
@@ -252,6 +253,165 @@ INSERT INTO wird_verkauft (angebot_id, inventar_id, skin_id) VALUES
     (5, 4,  'skin-f787cc672771'),
     (6, 10, 'skin-f9f850e1e389'),
     (7, 11, 'skin-0e1e6b491759');
+
+-- ==========================================
+-- ERWEITERUNG: mehr Inventar + mehr Angebote von verschiedenen Accounts
+-- ==========================================
+
+-- Neues Inventar (IDs 13-36)
+INSERT INTO inventar (inventar_id, skin_id, float_value, is_stattrak, is_souvenir) VALUES
+    -- Account 1 (test)
+    (13, 'skin-a92d1a70ebc1', 0.21000, FALSE, FALSE),  -- AK-47 | Breakthrough
+    (14, 'skin-d42f9ca97ef6', 0.09500, TRUE,  FALSE),  -- AWP | Duality
+    (15, 'skin-6730ed01353f', 0.33000, FALSE, FALSE),  -- Desert Eagle | Heirloom
+    -- Account 2 (skinqueen)
+    (16, 'skin-2faa35fd1c44', 0.18000, FALSE, FALSE),  -- AK-47 | Panthera onca
+    (17, 'skin-3cc5305a5141', 0.11000, TRUE,  FALSE),  -- FAMAS | Afterimage
+    (18, 'skin-4d0cb66e0e31', 0.27000, FALSE, FALSE),  -- FAMAS | Neural Net
+    -- Account 3 (awp_god)
+    (19, 'skin-6c02d562ff70', 0.14000, FALSE, FALSE),  -- AWP | Desert Hydra
+    (20, 'skin-278adf18c50e', 0.04800, TRUE,  FALSE),  -- AWP | Graphite
+    (21, 'skin-7b1ef066823d', 0.22000, FALSE, FALSE),  -- AWP | Neo-Noir
+    (22, 'skin-ec9d6cd13e48', 0.19000, FALSE, FALSE),  -- AWP | Pit Viper
+    (23, 'skin-be9ae71d9e43', 0.35000, FALSE, FALSE),  -- AWP | Sun in Leo
+    -- Account 4 (silver_elite)
+    (24, 'skin-0ddb388d79ff', 0.52000, FALSE, FALSE),  -- AUG | Navy Murano
+    (25, 'skin-93c8fbff4fb5', 0.31000, FALSE, FALSE),  -- AUG | Radiation Hazard
+    (26, 'skin-54693187ad0f', 0.12000, FALSE, FALSE),  -- AUG | Spalted Wood
+    (27, 'skin-0e56be318449', 0.44000, FALSE, FALSE),  -- AUG | Eye of Zapems
+    -- Account 5 (knife_hunter)
+    (28, 'skin-1e9f98a04b79', 0.07000, TRUE,  FALSE),  -- AK-47 | Frontside Misty
+    (29, 'skin-af287037575b', 0.38000, FALSE, FALSE),  -- AK-47 | Predator
+    (30, 'skin-be36aa1159cb', 0.16000, FALSE, FALSE),  -- Desert Eagle | Sputnik
+    (31, 'skin-544a3d0462c1', 0.29000, FALSE, FALSE),  -- Desert Eagle | Starcade
+    -- Account 6 (emir_trader)
+    (32, 'skin-5fd3ee42a6c4', 0.24000, TRUE,  FALSE),  -- AK-47 | Case Hardened
+    (33, 'skin-133e4c36778f', 0.13000, TRUE,  FALSE),  -- Five-SeveN | Case Hardened
+    (34, 'skin-eb5c3a076134', 0.06000, FALSE, FALSE),  -- CZ75-Auto | Chalice
+    (35, 'skin-5eadf3687ff5', 0.09000, TRUE,  FALSE),  -- Dual Berettas | Hemoglobin
+    (36, 'skin-6dc36be1c90e', 0.41000, FALSE, FALSE);  -- Galil AR | Aqua Terrace
+
+-- Besitzer (bei bereits verkauften Angeboten steht hier der Käufer)
+INSERT INTO besitzt (inventar_id, skin_id, account_id) VALUES
+    (13, 'skin-a92d1a70ebc1', 1),
+    (14, 'skin-d42f9ca97ef6', 1),
+    (15, 'skin-6730ed01353f', 3),  -- von Account 1 an Account 3 verkauft (Angebot 27)
+    (16, 'skin-2faa35fd1c44', 2),
+    (17, 'skin-3cc5305a5141', 2),
+    (18, 'skin-4d0cb66e0e31', 3),  -- von Account 2 an Account 3 verkauft (Angebot 24)
+    (19, 'skin-6c02d562ff70', 3),
+    (20, 'skin-278adf18c50e', 3),
+    (21, 'skin-7b1ef066823d', 3),
+    (22, 'skin-ec9d6cd13e48', 6),  -- von Account 3 an Account 6 verkauft (Angebot 21)
+    (23, 'skin-be9ae71d9e43', 3),
+    (24, 'skin-0ddb388d79ff', 4),
+    (25, 'skin-93c8fbff4fb5', 4),
+    (26, 'skin-54693187ad0f', 2),  -- von Account 4 an Account 2 verkauft (Angebot 22)
+    (27, 'skin-0e56be318449', 4),
+    (28, 'skin-1e9f98a04b79', 5),
+    (29, 'skin-af287037575b', 1),  -- von Account 5 an Account 1 verkauft (Angebot 23)
+    (30, 'skin-be36aa1159cb', 5),
+    (31, 'skin-544a3d0462c1', 6),  -- von Account 5 an Account 6 verkauft (Angebot 25)
+    (32, 'skin-5fd3ee42a6c4', 6),
+    (33, 'skin-133e4c36778f', 6),
+    (34, 'skin-eb5c3a076134', 6),
+    (35, 'skin-5eadf3687ff5', 5),  -- von Account 6 an Account 5 verkauft (Angebot 26)
+    (36, 'skin-6dc36be1c90e', 6);
+
+-- Neue Angebote (IDs 8-31)
+INSERT INTO angebote (angebot_id, preis, status, erstellt_am, verkauft_am) VALUES
+    -- aktiv
+    (8,   480.00, 'aktiv',     '2026-12-05', NULL),
+    (9,   640.00, 'aktiv',     '2026-12-06', NULL),
+    (10, 1250.00, 'aktiv',     '2026-12-07', NULL),
+    (11, 3100.00, 'aktiv',     '2026-12-08', NULL),
+    (12,    3.20, 'aktiv',     '2026-12-08', NULL),
+    (13,    5.90, 'aktiv',     '2026-12-09', NULL),
+    (14,  410.00, 'aktiv',     '2026-12-09', NULL),
+    (15, 1990.00, 'aktiv',     '2026-12-10', NULL),
+    (16,   75.00, 'aktiv',     '2026-12-11', NULL),
+    (17,  260.00, 'aktiv',     '2026-12-11', NULL),
+    (18,  880.00, 'aktiv',     '2026-12-12', NULL),
+    (19,   55.00, 'aktiv',     '2026-12-12', NULL),
+    (20, 2450.00, 'aktiv',     '2026-12-13', NULL),
+    -- verkauft
+    (21,  310.00, 'verkauft',  '2026-11-18', '2026-11-20'),
+    (22,    2.10, 'verkauft',  '2026-11-22', '2026-11-23'),
+    (23,   38.00, 'verkauft',  '2026-11-25', '2026-11-27'),
+    (24,   95.00, 'verkauft',  '2026-12-01', '2026-12-02'),
+    (25,  150.00, 'verkauft',  '2026-12-02', '2026-12-04'),
+    (26,   60.00, 'verkauft',  '2026-12-03', '2026-12-05'),
+    (27,  520.00, 'verkauft',  '2026-12-06', '2026-12-08'),
+    -- storniert
+    (28,  700.00, 'storniert', '2026-11-28', NULL),
+    (29,    8.50, 'storniert', '2026-12-04', NULL),
+    (30,  999.00, 'storniert', '2026-12-09', NULL),
+    (31,  850.00, 'aktiv',     '2026-12-10', NULL);  -- gleicher Skin wie Angebot 30, neu eingestellt
+
+-- Verkäufer
+INSERT INTO verkauft (angebot_id, verkaeufer_id) VALUES
+    (8,  1),
+    (9,  2),
+    (10, 3),
+    (11, 3),
+    (12, 4),
+    (13, 4),
+    (14, 5),
+    (15, 6),
+    (16, 6),
+    (17, 2),
+    (18, 3),
+    (19, 5),
+    (20, 1),
+    (21, 3),
+    (22, 4),
+    (23, 5),
+    (24, 2),
+    (25, 5),
+    (26, 6),
+    (27, 1),
+    (28, 3),
+    (29, 4),
+    (30, 6),
+    (31, 6);
+
+-- Käufer (nur bei verkauften Angeboten)
+INSERT INTO kauft (angebot_id, kaeufer_id) VALUES
+    (21, 6),
+    (22, 2),
+    (23, 1),
+    (24, 3),
+    (25, 6),
+    (26, 5),
+    (27, 3);
+
+-- Welches Inventar-Item wird in welchem Angebot verkauft
+INSERT INTO wird_verkauft (angebot_id, inventar_id, skin_id) VALUES
+    (8,  13, 'skin-a92d1a70ebc1'),
+    (9,  16, 'skin-2faa35fd1c44'),
+    (10, 19, 'skin-6c02d562ff70'),
+    (11, 20, 'skin-278adf18c50e'),
+    (12, 24, 'skin-0ddb388d79ff'),
+    (13, 25, 'skin-93c8fbff4fb5'),
+    (14, 28, 'skin-1e9f98a04b79'),
+    (15, 32, 'skin-5fd3ee42a6c4'),
+    (16, 34, 'skin-eb5c3a076134'),
+    (17, 17, 'skin-3cc5305a5141'),
+    (18, 21, 'skin-7b1ef066823d'),
+    (19, 30, 'skin-be36aa1159cb'),
+    (20, 14, 'skin-d42f9ca97ef6'),
+    (21, 22, 'skin-ec9d6cd13e48'),
+    (22, 26, 'skin-54693187ad0f'),
+    (23, 29, 'skin-af287037575b'),
+    (24, 18, 'skin-4d0cb66e0e31'),
+    (25, 31, 'skin-544a3d0462c1'),
+    (26, 35, 'skin-5eadf3687ff5'),
+    (27, 15, 'skin-6730ed01353f'),
+    (28, 23, 'skin-be9ae71d9e43'),
+    (29, 27, 'skin-0e56be318449'),
+    (30, 33, 'skin-133e4c36778f'),
+    (31, 33, 'skin-133e4c36778f');
+
 
 SELECT setval('account_account_id_seq',   (SELECT MAX(account_id)  FROM account));
 SELECT setval('inventar_inventar_id_seq', (SELECT MAX(inventar_id) FROM inventar));
