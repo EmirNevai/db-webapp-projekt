@@ -2,52 +2,45 @@ import streamlit as st
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-def main():
-    st.title('Student Management System')
 
+def main():
     conn = st.connection("postgresql", type="sql")
 
-    # Show the success message from the previous run (st.rerun() would otherwise discard it)
-    if "success_message" in st.session_state:
-        st.success(st.session_state.pop("success_message"))
+    def check_credentials(user, pw):
+        df = conn.query(
+            f"SELECT * FROM account WHERE benutzername = '{user}' AND passwort = '{pw}'",
+            ttl=0,
+        )
+        return len(df) > 0
 
-    # Display existing students
-    st.header('Current Students')
-    df = conn.query('SELECT * FROM students;', ttl=0)
-    st.write(df)
+    main_page = st.Page("./pages/main_page.py", title="Startseite")
+    marktplatz_seite = st.Page("./pages/angebote.py", title="Marktplatz")
+    profil_seite = st.Page("./pages/profil.py", title="Profilseite")
 
-    # Form to add new student
-    st.header('Add New Student')
-    with st.form("add_student_form"):
-        first_name = st.text_input("First Name")
-        last_name = st.text_input("Last Name")
-        email = st.text_input("Email")
-        student_number = st.text_input("Student Number")
+    pg = st.navigation([main_page, marktplatz_seite, profil_seite])
 
-        submitted = st.form_submit_button("Add Student")
+    pg.run()
 
-        if submitted:
-            if first_name and last_name and email and student_number:
-                try:
-                    with conn.session as s:
-                        s.execute(
-                            text("""
-                                INSERT INTO students (first_name, last_name, email, student_number)
-                                VALUES (:p1, :p2, :p3, :p4)
-                            """),
-                            {"p1": first_name, "p2": last_name, "p3": email, "p4": student_number}
-                        )
-                        s.commit()
-                except IntegrityError:
-                    # e.g. a UNIQUE constraint is violated
-                    st.error(f"Student number {student_number} already exists")
-                except Exception as e:
-                    st.error(f"Error while saving: {e}")
-                else:
-                    st.session_state["success_message"] = f"Successfully added student: {first_name} {last_name}"
-                    st.rerun()
+    if "logged_in" not in st.session_state:
+        st.session_state.logged_in = False
+        st.session_state.benutzername = None
+        st.session_state.account_id = None
+
+    if not st.session_state.logged_in:
+        user = st.text_input("Name")
+        pw = st.text_input("Passwort", type="password")
+        st.write("Test-Login:")
+        st.write("Benutzername: test")
+        st.write("Passwort: test")
+        if st.button("Login"):
+            if check_credentials(user, pw):
+                st.session_state.logged_in = True
+                st.session_state.benutzername = user
+                st.rerun()
             else:
-                st.error("Please fill in all fields")
+                st.error("Falscher Benutzername oder falsches Passwort!")
+        st.stop()
+
 
 if __name__ == "__main__":
     main()
