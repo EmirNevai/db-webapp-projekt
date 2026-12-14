@@ -1,4 +1,4 @@
-# [Project Name]
+# SkinTradeDB
 
 - Emircan Akyürek
 - Kevin Stern
@@ -9,47 +9,78 @@ Im CS:GO- bzw. CS:GO-2-Community haben Benutzer grosse Freude, die virtuellen Sk
 
 ## ER Modell
 
-Account:
-1. **`account_id`**
-2. **`benutzername`**
-3. **`passwort`**
-4. **`email`**
-5. **`kontostand`**
+Account (Benutzerkonto auf dem Marktplatz):
+1. **`account_id`** (PK)
+2. **`benutzername`** (eindeutig)
+3. **`passwort`** (ohne Verschlüsselung, da nur ein Demoprojekt und keine Möglichkeit zur Passwort-Zurücksetzung)
+4. **`email`** (eindeutig)
+5. **`kontostand`** (darf nicht negativ sein)
 
-Skins:
-1. **`skin_id`**
+Skins (Vorlage eines Skins, unabhängig vom Besitzer):
+1. **`skin_id`** (PK)
 2. **`name`**
-3. **`waffe_id`**
-4. **`seltenheit_id`**
-5. **`min_float`**
-6. **`max_float`**
-7. **`stattrak`**
-8. **`souvenir`**
-9. **`bild_url`**
+3. **`min_float`** (kleinster möglicher Float-Wert)
+4. **`max_float`** (grösster möglicher Float-Wert, `min_float <= max_float`)
+5. **`stattrak`** (ob es den Skin als StatTrak gibt)
+6. **`souvenir`** (ob es den Skin als Souvenir gibt)
+7. **`bild_url`**
 
-Seltenheit:
-1. **`seltenheit_id`**
+Seltenheit (Seltenheitsstufe eines Skins, z. B. „Covert“):
+
+Da CS:GO eine feste Anzahl Seltenheitsstufen vorgibt, enthält die Tabelle nur 7 Einträge.
+1. **`seltenheit_id`** (PK)
 2. **`name`**
-3. **`farbe`**
+3. **`farbe`** (Hex-Farbcode der Stufe, z. B. `#eb4b4b`)
 
-Waffe:
-1. **`waffe_id`**
+
+Waffe (Waffe, für die ein Skin gemacht ist):
+1. **`waffe_id`** (PK)
 2. **`name`**
-3. **`kategorie`**
+3. **`kategorie`** (z. B. Rifles, Pistols, Knives)
 
-Inventar:
-1. **`inventar_id`**
+Inventar (konkretes Exemplar eines Skins):
+1. **`inventar_id`** (PK)
 2. **`skin_id`**
-3. **`float_value`**
+3. **`float_value`** (Abnutzung des Exemplars, zwischen 0 und 1)
 4. **`is_stattrak`**
 5. **`is_souvenir`**
 
-Angebote:
-1. **`angebot_id`**
-2. **`preis`**
-3. **`status`**
+Angebote (Verkaufsangebot für ein Inventar-Exemplar):
+1. **`angebot_id`** (PK)
+2. **`preis`** (muss grösser als 0 sein)
+3. **`status`** (`aktiv`, `verkauft` oder `storniert`)
 4. **`erstellt_am`**
-5. **`verkauft_am`**
+5. **`verkauft_am`** (nur gesetzt, wenn das Angebot verkauft wurde)
+
+### Beziehungstypen und Kardinalitäten
+
+gehört zu (Skin – Waffe), **m : 1**
+1. **`skin_id`** (PK, FK → Skins)
+2. **`waffe_id`** (FK → Waffe)
+
+hat (Skin – Seltenheit), **m : 1**
+1. **`skin_id`** (PK, FK → Skins)
+2. **`seltenheit_id`** (FK → Seltenheit)
+
+ist Exemplar von (Inventar – Skin), **m : 1**
+1. **`inventar_id`** (PK, FK → Inventar)
+2. **`skin_id`** (FK → Skins)
+
+besitzt (Inventar – Account), **m : 1**
+1. **`inventar_id`** (PK, FK → Inventar)
+2. **`account_id`** (FK → Account)
+
+wird verkauft (Angebot – Inventar), **m : 1**
+1. **`angebot_id`** (PK, FK → Angebote)
+2. **`inventar_id`** (FK → Inventar)
+
+verkauft (Angebot – Account als Verkäufer), **m : 1**
+1. **`angebot_id`** (PK, FK → Angebote)
+2. **`verkaeufer_id`** (FK → Account)
+
+kauft (Angebot – Account als Käufer), **m : 1**
+1. **`angebot_id`** (PK, FK → Angebote)
+2. **`kaeufer_id`** (FK → Account)
 
 ![ER-Design Mini Projekt](er-design.png "ER-Design Mini Projekt")
 
@@ -64,10 +95,32 @@ Endpoint: `https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en
 
 Wichtig sind folgende zwei Punkte:
 
-### 1. Eingabeformular (was wird erfasst?)
-Über ein Formular kann eine Benutzerin oder ein Benutzer ein neues Angebot für einen Skin aus dem eigenen Inventar erstellen.
-### 2. Datenanzeige (welche Abfrage wird angezeigt?)
-In der Hauptansicht werden alle offenen Angebote als Tabelle angezeigt.
+### 1. Eingabeformular
+
+Auf der Profilseite können eingeloggte Benutzer ein Angebot für einen eigenen Skin erstellen.
+
+Erfasst werden:
+- **Inventar-ID**
+- **Verkaufspreis**
+
+Vor dem Speichern prüft die App den Besitz über `besitzt`. In einer Transaktion werden erstellt:
+- Angebot in `angebote` (Status `aktiv`, Erstelldatum = heute)
+- Verknüpfung in `wird_verkauft`
+- Verknüpfung in `verkauft`
+
+Auf dem Marktplatz gibt es ein Kaufformular: Kauf über Angebots-ID. Dabei werden Guthaben übertragen, Käufer in `kauft` eingetragen, Status auf `verkauft` gesetzt und der Besitz in `besitzt` auf den Käufer umgeschrieben.
+
+### 2. Datenanzeige
+
+Auf dem Marktplatz werden alle aktiven Angebote als Tabelle angezeigt mit:
+- Vorschaubild, Skin-Name, Waffe, Waffenkategorie
+- Seltenheit
+- Preis
+- Float-Wert, StatTrak- und Souvenir-Status
+
+Die Abfrage verbindet `angebote` über `wird_verkauft`, `ist_exemplar_von`, `gehoert_zu` und `hat` mit `inventar`, `skin`, `waffe` und `seltenheit`.
+
+Auf der Profilseite werden die eigenen Kontodaten und alle besessenen Skins angezeigt.
 
 ## Auführen der App
 

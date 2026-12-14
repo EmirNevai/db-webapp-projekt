@@ -4,17 +4,23 @@ from sqlalchemy.exc import IntegrityError
 
 conn = st.connection("postgresql", type="sql")
 
+if "success_message" in st.session_state:
+        st.success(st.session_state.pop("success_message"))
+
 st.header("Erhältliche angebote")
 angebote_df = conn.query(
-    """SELECT a.angebot_id, s.bild_url, s.name, a.preis, s2.name AS seltenheit, 
-i.float_value, i.is_stattrak, i.is_souvenir, w.name AS waffenname, 
-w.kategorie FROM angebote as a
-JOIN wird_verkauft ON wird_verkauft.angebot_id = a.angebot_id
-JOIN inventar i ON i.inventar_id = wird_verkauft.inventar_id AND i.skin_id = wird_verkauft.skin_id 
-JOIN skin s ON s.skin_id = i.skin_id
-JOIN seltenheit s2 ON s2.seltenheit_id = s.seltenheit_id
-JOIN waffe w ON w.waffe_id = s.waffe_id
- WHERE a.status = \'aktiv\';""",
+    """SELECT a.angebot_id, s.bild_url, s.name, a.preis, s2.name AS seltenheit,
+i.float_value, i.is_stattrak, i.is_souvenir, w.name AS waffenname, w.kategorie
+FROM angebote AS a
+JOIN wird_verkauft AS wv ON wv.angebot_id = a.angebot_id
+JOIN inventar AS i ON i.inventar_id = wv.inventar_id
+JOIN ist_exemplar_von AS iev ON iev.inventar_id = i.inventar_id
+JOIN skin AS s ON s.skin_id = iev.skin_id
+JOIN hat AS h ON h.skin_id = s.skin_id
+JOIN seltenheit AS s2 ON s2.seltenheit_id = h.seltenheit_id
+JOIN gehoert_zu AS g ON g.skin_id = s.skin_id
+JOIN waffe AS w ON w.waffe_id = g.waffe_id
+WHERE a.status = 'aktiv';""",
     ttl=0,
 )
 st.dataframe(
@@ -96,8 +102,7 @@ with st.form("Angebot kaufen"):
                         SET account_id = :p1
                         FROM wird_verkauft w
                         WHERE w.angebot_id = :p2
-                          AND b.inventar_id = w.inventar_id
-                          AND b.skin_id = w.skin_id
+                        AND b.inventar_id = w.inventar_id
                     """),
                     {"p1": kaeufer_id, "p2": int(angebot_id)},
                 )
