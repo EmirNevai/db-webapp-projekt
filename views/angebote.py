@@ -106,7 +106,7 @@ with st.form("Angebot kaufen"):
                     """),
                     {"p1": kaeufer_id, "p2": int(angebot_id)},
                 )
-                
+
                 s.commit()
         except ValueError as e:
             st.error(str(e))

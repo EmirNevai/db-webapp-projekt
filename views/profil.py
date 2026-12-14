@@ -48,7 +48,10 @@ if st.session_state.logged_in:
         submitted = st.form_submit_button("Angebot veröffentlichen")
 
         if submitted:
-            inventar_ids = conn.query("SELECT w.inventar_id FROM wird_verkauft w JOIN angebote a ON a.angebot_id = w.angebot_id WHERE a.status = 'aktiv'", ttl=0,)
+            inventar_ids = conn.query(
+                "SELECT w.inventar_id FROM wird_verkauft w JOIN angebote a ON a.angebot_id = w.angebot_id WHERE a.status = 'aktiv'",
+                ttl=0,
+            )
             inventar_ids_list = inventar_ids["inventar_id"].tolist()
             if not inventar_id.isdigit() or int(inventar_id) not in inventar_ids_list:
                 if not (inventar_id and preis):
@@ -95,7 +98,9 @@ if st.session_state.logged_in:
                     except Exception as e:
                         st.error(f"Fehler beim Speichern: {e}")
                     else:
-                        st.session_state["success_message"] = "Das Angebot wurde erstellt."
+                        st.session_state["success_message"] = (
+                            "Das Angebot wurde erstellt."
+                        )
                         st.rerun()
             else:
                 st.error("Der Skin wird bereits angeboten.")

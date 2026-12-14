@@ -27,7 +27,7 @@ Skins (Vorlage eines Skins, unabhängig vom Besitzer):
 
 Seltenheit (Seltenheitsstufe eines Skins, z. B. „Covert“):
 
-Da CS:GO eine feste Anzahl Seltenheitsstufen vorgibt, enthält die Tabelle nur 7 Einträge.
+Da CS:GO eine feste Anzahl Seltenheitsstufen vorgibt, enthält die Tabelle nur 8 Einträge.
 1. **`seltenheit_id`** (PK)
 2. **`name`**
 3. **`farbe`** (Hex-Farbcode der Stufe, z. B. `#eb4b4b`)
@@ -40,7 +40,6 @@ Waffe (Waffe, für die ein Skin gemacht ist):
 
 Inventar (konkretes Exemplar eines Skins):
 1. **`inventar_id`** (PK)
-2. **`skin_id`**
 3. **`float_value`** (Abnutzung des Exemplars, zwischen 0 und 1)
 4. **`is_stattrak`**
 5. **`is_souvenir`**
