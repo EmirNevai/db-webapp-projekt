@@ -48,9 +48,9 @@ if st.session_state.logged_in:
         submitted = st.form_submit_button("Angebot veröffentlichen")
 
         if submitted:
-            inventar_ids = conn.query("SELECT inventar_id FROM wird_verkauft", ttl=0)
+            inventar_ids = conn.query("SELECT w.inventar_id FROM wird_verkauft w JOIN angebote a ON a.angebot_id = w.angebot_id WHERE a.status = 'aktiv'", ttl=0,)
             inventar_ids_list = inventar_ids["inventar_id"].tolist()
-            if int(inventar_id) not in inventar_ids_list:
+            if not inventar_id.isdigit() or int(inventar_id) not in inventar_ids_list:
                 if not (inventar_id and preis):
                     st.error("Bitte füllen Sie alle Felder aus.")
                 else:
@@ -66,7 +66,8 @@ if st.session_state.logged_in:
                             ).fetchone()
                             if besitzer is None:
                                 raise ValueError("Dieser Skin gehört dir nicht.")
-
+                            if float(preis) <= 0:
+                                raise ValueError("Der Preis muss grösser als 0 sein.")
                             angebot_id = s.execute(
                                 text(
                                     "INSERT INTO angebote (preis, status) VALUES (:p, 'aktiv') RETURNING angebot_id"
@@ -97,4 +98,4 @@ if st.session_state.logged_in:
                         st.session_state["success_message"] = "Das Angebot wurde erstellt."
                         st.rerun()
             else:
-                st.error("Der Skin wird bereits angeboten.")           
+                st.error("Der Skin wird bereits angeboten.")

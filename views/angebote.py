@@ -106,9 +106,7 @@ with st.form("Angebot kaufen"):
                     """),
                     {"p1": kaeufer_id, "p2": int(angebot_id)},
                 )
-
-                s.execute(text("DELETE FROM wird_verkauft WHERE angebot_id = :p1"), {"p1": int(angebot_id)},)
-
+                
                 s.commit()
         except ValueError as e:
             st.error(str(e))
