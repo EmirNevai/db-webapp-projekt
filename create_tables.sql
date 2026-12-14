@@ -5,7 +5,16 @@
 -- ==========================================
 -- RESET (Drop tables in reverse order of dependency)
 -- ==========================================
-
+DROP TABLE IF EXISTS besitzt;
+DROP TABLE IF EXISTS wird_verkauft;
+DROP TABLE IF EXISTS kauft;
+DROP TABLE IF EXISTS verkauft;
+DROP TABLE IF EXISTS angebote;
+DROP TABLE IF EXISTS inventar;
+DROP TABLE IF EXISTS skin;
+DROP TABLE IF EXISTS waffe;
+DROP TABLE IF EXISTS seltenheit;
+DROP TABLE IF EXISTS account;
 
 -- ==========================================
 -- CREATE Tables (in order of dependency)
@@ -56,7 +65,7 @@ CREATE TABLE angebote (
     angebot_id SERIAL PRIMARY KEY,
     preis NUMERIC(10,2) NOT NULL,
     status TEXT NOT NULL CHECK (status in ('aktiv', 'verkauft', 'storniert')),
-    erstellt_am DATE NOT NULL,
+    erstellt_am DATE DEFAULT CURRENT_DATE,
     verkauft_am DATE
 );
 
