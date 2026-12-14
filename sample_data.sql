@@ -12,7 +12,8 @@ INSERT INTO seltenheit (seltenheit_id, name, farbe) VALUES
     ('rarity_legendary_weapon', 'Classified', '#d32ce6'),
     ('rarity_mythical_weapon', 'Restricted', '#8847ff'),
     ('rarity_rare_weapon', 'Mil-Spec Grade', '#4b69ff'),
-    ('rarity_uncommon_weapon', 'Industrial Grade', '#5e98d9');
+    ('rarity_uncommon_weapon', 'Industrial Grade', '#5e98d9'),
+    ('rarity_contraband', 'Contraband', '#e4ae39');
 
 -- Waffen
 INSERT INTO waffe (waffe_id, name, kategorie) VALUES
@@ -410,51 +411,51 @@ INSERT INTO account (account_id, benutzername, passwort, email, kontostand) VALU
     (10, 'rifle_rick',   'rick2026', 'rick@example.com',   3400.00);
 
 -- Inventar (konkrete Exemplare der Skins)
-INSERT INTO inventar (inventar_id, skin_id, float_value, is_stattrak, is_souvenir) VALUES
-    (1,  'skin-9197715f9f3f', 0.12345, FALSE, FALSE),  -- AK-47 | Aphrodite
-    (2,  'skin-ba052cf18c66', 0.03210, TRUE,  FALSE),  -- AK-47 | Bloodsport
-    (3,  'skin-2599a8720f89', 0.25000, FALSE, FALSE),  -- AK-47 | Fire Serpent
-    (4,  'skin-f787cc672771', 0.45678, TRUE,  FALSE),  -- AWP | Hyper Beast
-    (5,  'skin-8af685c49feb', 0.08000, FALSE, TRUE),  -- AWP | Medusa
-    (6,  'skin-e668bc5f90c6', 0.07500, FALSE, FALSE),  -- AWP | BOOM
-    (7,  'skin-571dcb1f6c86', 0.30000, FALSE, FALSE),  -- AUG | Bengal Tiger
-    (8,  'skin-75138a0c07b3', 0.01500, TRUE,  FALSE),  -- Desert Eagle | Naga
-    (9,  'skin-3b1a5d288858', 0.05000, FALSE, TRUE),  -- Desert Eagle | Meteorite
-    (10, 'skin-f9f850e1e389', 0.40000, FALSE, FALSE),  -- FAMAS | Byproduct
-    (11, 'skin-0e1e6b491759', 0.15000, FALSE, FALSE),  -- CZ75-Auto | Army Sheen
-    (12, 'skin-5224ccf55371', 0.60000, TRUE,  FALSE),  -- Galil AR | Eco
-    (13, 'skin-a92d1a70ebc1', 0.21000, FALSE, FALSE),  -- AK-47 | Breakthrough
-    (14, 'skin-d42f9ca97ef6', 0.09500, TRUE,  FALSE),  -- AWP | Duality
-    (15, 'skin-6730ed01353f', 0.33000, FALSE, FALSE),  -- Desert Eagle | Heirloom
-    (16, 'skin-2faa35fd1c44', 0.18000, FALSE, FALSE),  -- AK-47 | Panthera onca
-    (17, 'skin-3cc5305a5141', 0.11000, TRUE,  FALSE),  -- FAMAS | Afterimage
-    (18, 'skin-4d0cb66e0e31', 0.27000, FALSE, FALSE),  -- FAMAS | Neural Net
-    (19, 'skin-6c02d562ff70', 0.14000, FALSE, FALSE),  -- AWP | Desert Hydra
-    (20, 'skin-278adf18c50e', 0.04800, TRUE,  FALSE),  -- AWP | Graphite
-    (21, 'skin-7b1ef066823d', 0.22000, FALSE, FALSE),  -- AWP | Neo-Noir
-    (22, 'skin-ec9d6cd13e48', 0.19000, FALSE, FALSE),  -- AWP | Pit Viper
-    (23, 'skin-be9ae71d9e43', 0.35000, FALSE, FALSE),  -- AWP | Sun in Leo
-    (24, 'skin-0ddb388d79ff', 0.52000, FALSE, FALSE),  -- AUG | Navy Murano
-    (25, 'skin-93c8fbff4fb5', 0.31000, FALSE, FALSE),  -- AUG | Radiation Hazard
-    (26, 'skin-54693187ad0f', 0.12000, FALSE, FALSE),  -- AUG | Spalted Wood
-    (27, 'skin-0e56be318449', 0.44000, FALSE, FALSE),  -- AUG | Eye of Zapems
-    (28, 'skin-1e9f98a04b79', 0.07000, TRUE,  FALSE),  -- AK-47 | Frontside Misty
-    (29, 'skin-af287037575b', 0.38000, FALSE, FALSE),  -- AK-47 | Predator
-    (30, 'skin-be36aa1159cb', 0.16000, FALSE, FALSE),  -- Desert Eagle | Sputnik
-    (31, 'skin-544a3d0462c1', 0.29000, FALSE, FALSE),  -- Desert Eagle | Starcade
-    (32, 'skin-5fd3ee42a6c4', 0.24000, TRUE,  FALSE),  -- AK-47 | Case Hardened
-    (33, 'skin-133e4c36778f', 0.13000, TRUE,  FALSE),  -- Five-SeveN | Case Hardened
-    (34, 'skin-eb5c3a076134', 0.06000, FALSE, FALSE),  -- CZ75-Auto | Chalice
-    (35, 'skin-5eadf3687ff5', 0.09000, TRUE,  FALSE),  -- Dual Berettas | Hemoglobin
-    (36, 'skin-6dc36be1c90e', 0.41000, FALSE, FALSE),  -- Galil AR | Aqua Terrace
-    (37, 'skin-f6e2834cc427', 0.20000, FALSE, FALSE),  -- Dual Berettas | Dezastre
-    (38, 'skin-2e2b5cf9fae7', 0.10000, TRUE,  FALSE),  -- Five-SeveN | Fairy Tale
-    (39, 'skin-ee1ab67b6434', 0.17000, FALSE, FALSE),  -- AK-47 | Wasteland Rebel
-    (40, 'skin-00b8673938d7', 0.26000, FALSE, FALSE),  -- G3SG1 | Stinger
-    (41, 'skin-844716d091ce', 0.33000, FALSE, FALSE),  -- G3SG1 | New Roots
-    (42, 'skin-6d3d5d849392', 0.23000, FALSE, FALSE),  -- Galil AR | Grey Smoke
-    (43, 'skin-96efe50cceb6', 0.05500, TRUE,  FALSE),  -- AK-47 | Leet Museo
-    (44, 'skin-e33988dc3569', 0.14000, FALSE, FALSE);  -- CZ75-Auto | Yellow Jacket
+INSERT INTO inventar (inventar_id, float_value, is_stattrak, is_souvenir) VALUES
+    (1,  0.12345, FALSE, FALSE),  -- AK-47 | Aphrodite
+    (2,  0.03210, TRUE,  FALSE),  -- AK-47 | Bloodsport
+    (3,  0.25000, FALSE, FALSE),  -- AK-47 | Fire Serpent
+    (4,  0.45678, TRUE,  FALSE),  -- AWP | Hyper Beast
+    (5,  0.08000, FALSE, TRUE),  -- AWP | Medusa
+    (6,  0.07500, FALSE, FALSE),  -- AWP | BOOM
+    (7,  0.30000, FALSE, FALSE),  -- AUG | Bengal Tiger
+    (8,  0.01500, TRUE,  FALSE),  -- Desert Eagle | Naga
+    (9,  0.05000, FALSE, TRUE),  -- Desert Eagle | Meteorite
+    (10, 0.40000, FALSE, FALSE),  -- FAMAS | Byproduct
+    (11, 0.15000, FALSE, FALSE),  -- CZ75-Auto | Army Sheen
+    (12, 0.60000, TRUE,  FALSE),  -- Galil AR | Eco
+    (13, 0.21000, FALSE, FALSE),  -- AK-47 | Breakthrough
+    (14, 0.09500, TRUE,  FALSE),  -- AWP | Duality
+    (15, 0.33000, FALSE, FALSE),  -- Desert Eagle | Heirloom
+    (16, 0.18000, FALSE, FALSE),  -- AK-47 | Panthera onca
+    (17, 0.11000, TRUE,  FALSE),  -- FAMAS | Afterimage
+    (18, 0.27000, FALSE, FALSE),  -- FAMAS | Neural Net
+    (19, 0.14000, FALSE, FALSE),  -- AWP | Desert Hydra
+    (20, 0.04800, TRUE,  FALSE),  -- AWP | Graphite
+    (21, 0.22000, FALSE, FALSE),  -- AWP | Neo-Noir
+    (22, 0.19000, FALSE, FALSE),  -- AWP | Pit Viper
+    (23, 0.35000, FALSE, FALSE),  -- AWP | Sun in Leo
+    (24, 0.52000, FALSE, FALSE),  -- AUG | Navy Murano
+    (25, 0.31000, FALSE, FALSE),  -- AUG | Radiation Hazard
+    (26, 0.12000, FALSE, FALSE),  -- AUG | Spalted Wood
+    (27, 0.44000, FALSE, FALSE),  -- AUG | Eye of Zapems
+    (28, 0.07000, TRUE,  FALSE),  -- AK-47 | Frontside Misty
+    (29, 0.38000, FALSE, FALSE),  -- AK-47 | Predator
+    (30, 0.16000, FALSE, FALSE),  -- Desert Eagle | Sputnik
+    (31, 0.29000, FALSE, FALSE),  -- Desert Eagle | Starcade
+    (32, 0.24000, TRUE,  FALSE),  -- AK-47 | Case Hardened
+    (33, 0.13000, TRUE,  FALSE),  -- Five-SeveN | Case Hardened
+    (34, 0.06000, FALSE, FALSE),  -- CZ75-Auto | Chalice
+    (35, 0.09000, TRUE,  FALSE),  -- Dual Berettas | Hemoglobin
+    (36, 0.41000, FALSE, FALSE),  -- Galil AR | Aqua Terrace
+    (37, 0.20000, FALSE, FALSE),  -- Dual Berettas | Dezastre
+    (38, 0.10000, TRUE,  FALSE),  -- Five-SeveN | Fairy Tale
+    (39, 0.17000, FALSE, FALSE),  -- AK-47 | Wasteland Rebel
+    (40, 0.26000, FALSE, FALSE),  -- G3SG1 | Stinger
+    (41, 0.33000, FALSE, FALSE),  -- G3SG1 | New Roots
+    (42, 0.23000, FALSE, FALSE),  -- Galil AR | Grey Smoke
+    (43, 0.05500, TRUE,  FALSE),  -- AK-47 | Leet Museo
+    (44, 0.14000, FALSE, FALSE);  -- CZ75-Auto | Yellow Jacket
 
 -- Beziehung "ist Exemplar von" (Inventar -> Skin)
 INSERT INTO ist_exemplar_von (inventar_id, skin_id) VALUES
