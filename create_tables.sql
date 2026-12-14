@@ -76,37 +76,72 @@ CREATE TABLE angebote (
 -- CREATE Tables (Beziehungen)
 -- ==========================================
 
+-- Skins (m) : Waffe (1)
 CREATE TABLE gehoert_zu (
-    skin_id VARCHAR(50) PRIMARY KEY REFERENCES skin (skin_id),
-    waffe_id VARCHAR(50) NOT NULL REFERENCES waffe (waffe_id)
-);
+  skin_id VARCHAR(50),
+  waffe_id VARCHAR(50),
+  CONSTRAINT pk_gehoert_zu PRIMARY KEY (skin_id),
+  CONSTRAINT fk_gehoert_zu_skin FOREIGN KEY (skin_id)
+    REFERENCES skin (skin_id),
+  CONSTRAINT fk_gehoert_zu_waffe FOREIGN KEY (waffe_id)
+    REFERENCES waffe (waffe_id));
 
+-- Skins (m) : Seltenheit (1)
 CREATE TABLE hat (
-    skin_id VARCHAR(50) PRIMARY KEY REFERENCES skin (skin_id),
-    seltenheit_id VARCHAR(50) NOT NULL REFERENCES seltenheit (seltenheit_id)
-);
+  skin_id VARCHAR(50),
+  seltenheit_id VARCHAR(50),
+  CONSTRAINT pk_hat PRIMARY KEY (skin_id),
+  CONSTRAINT fk_hat_skin FOREIGN KEY (skin_id)
+    REFERENCES skin (skin_id),
+  CONSTRAINT fk_hat_seltenheit FOREIGN KEY (seltenheit_id)
+    REFERENCES seltenheit (seltenheit_id));
 
+-- Inventar (m) : Skins (1)
 CREATE TABLE ist_exemplar_von (
-    inventar_id INTEGER PRIMARY KEY REFERENCES inventar (inventar_id),
-    skin_id VARCHAR(50) NOT NULL REFERENCES skin (skin_id)
-);
+  inventar_id INTEGER,
+  skin_id VARCHAR(50),
+  CONSTRAINT pk_ist_exemplar_von PRIMARY KEY (inventar_id),
+  CONSTRAINT fk_ist_exemplar_von_inventar FOREIGN KEY (inventar_id)
+    REFERENCES inventar (inventar_id),
+  CONSTRAINT fk_ist_exemplar_von_skin FOREIGN KEY (skin_id)
+    REFERENCES skin (skin_id));
 
+-- Angebote (m) : Account (1) – Verkäufer
 CREATE TABLE verkauft (
-    angebot_id INTEGER PRIMARY KEY REFERENCES angebote (angebot_id),
-    verkaeufer_id INTEGER NOT NULL REFERENCES account (account_id)
-);
+  angebot_id INTEGER,
+  verkaeufer_id INTEGER,
+  CONSTRAINT pk_verkauft PRIMARY KEY (angebot_id),
+  CONSTRAINT fk_verkauft_angebot FOREIGN KEY (angebot_id)
+    REFERENCES angebote (angebot_id),
+  CONSTRAINT fk_verkauft_verkaeufer FOREIGN KEY (verkaeufer_id)
+    REFERENCES account (account_id));
 
+-- Angebote (m) : Account (1) – Käufer
 CREATE TABLE kauft (
-    angebot_id INTEGER PRIMARY KEY REFERENCES angebote (angebot_id),
-    kaeufer_id INTEGER NOT NULL REFERENCES account (account_id)
-);
+  angebot_id INTEGER,
+  kaeufer_id INTEGER,
+  CONSTRAINT pk_kauft PRIMARY KEY (angebot_id),
+  CONSTRAINT fk_kauft_angebot FOREIGN KEY (angebot_id)
+    REFERENCES angebote (angebot_id),
+  CONSTRAINT fk_kauft_kaeufer FOREIGN KEY (kaeufer_id)
+    REFERENCES account (account_id));
 
+-- Angebote (m) : Inventar (1)
 CREATE TABLE wird_verkauft (
-    angebot_id INTEGER PRIMARY KEY REFERENCES angebote (angebot_id),
-    inventar_id INTEGER NOT NULL REFERENCES inventar (inventar_id)
-);
+  angebot_id INTEGER,
+  inventar_id INTEGER,
+  CONSTRAINT pk_wird_verkauft PRIMARY KEY (angebot_id),
+  CONSTRAINT fk_wird_verkauft_angebot FOREIGN KEY (angebot_id)
+    REFERENCES angebote (angebot_id),
+  CONSTRAINT fk_wird_verkauft_inventar FOREIGN KEY (inventar_id)
+    REFERENCES inventar (inventar_id));
 
+-- Inventar (m) : Account (1)
 CREATE TABLE besitzt (
-    inventar_id INTEGER PRIMARY KEY REFERENCES inventar (inventar_id),
-    account_id INTEGER NOT NULL REFERENCES account (account_id)
-);
+  inventar_id INTEGER,
+  account_id INTEGER,
+  CONSTRAINT pk_besitzt PRIMARY KEY (inventar_id),
+  CONSTRAINT fk_besitzt_inventar FOREIGN KEY (inventar_id)
+    REFERENCES inventar (inventar_id),
+  CONSTRAINT fk_besitzt_account FOREIGN KEY (account_id)
+    REFERENCES account (account_id));

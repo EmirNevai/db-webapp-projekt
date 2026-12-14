@@ -5,7 +5,7 @@
 
 ## Projektidee
 
-Im CS:GO- bzw. CS:GO-2-Community haben Benutzer grosse Freude, die virtuellen Skins zu gewinnen  oder zu kaufen. Der Preis für einen Skin kann bis zu einer Million Dollar hochgehen. Die vorliegende App wurde entwickelt, um den Benutzerinnen und Benutzern zu ermöglichen, ausserhalb des Steam Marketplace mit diesen Skins zu handeln.
+In der CS:GO- bzw. CS:GO-2-Community haben Benutzer grosse Freude daran, die virtuellen Skins zu gewinnen oder zu kaufen. Der Preis für einen Skin kann bis zu einer Million Dollar hochgehen. Die vorliegende App wurde entwickelt, um den Benutzerinnen und Benutzern zu ermöglichen, ausserhalb des Steam Marketplace mit diesen Skins zu handeln.
 
 ## ER Modell
 
@@ -82,6 +82,8 @@ kauft (Angebot – Account als Käufer), **m : 1**
 1. **`angebot_id`** (PK, FK → Angebote)
 2. **`kaeufer_id`** (FK → Account)
 
+### ER-Diagramm
+
 ![ER-Design Mini Projekt](er-design.png "ER-Design Mini Projekt")
 
 ## Datenquelle
@@ -108,7 +110,7 @@ Vor dem Speichern prüft die App den Besitz über `besitzt`. In einer Transaktio
 - Verknüpfung in `wird_verkauft`
 - Verknüpfung in `verkauft`
 
-Auf dem Marktplatz gibt es ein Kaufformular: Kauf über Angebots-ID. Dabei werden Guthaben übertragen, Käufer in `kauft` eingetragen, Status auf `verkauft` gesetzt und der Besitz in `besitzt` auf den Käufer umgeschrieben.
+Auf dem Marktplatz gibt es ein Kaufformular: Kauf über Angebots-ID. Dabei wird das Guthaben übertragen, der Käufer in `kauft` eingetragen, der Status auf `verkauft` gesetzt und der Besitz in `besitzt` auf den Käufer umgeschrieben.
 
 ### 2. Datenanzeige
 
@@ -122,7 +124,7 @@ Die Abfrage verbindet `angebote` über `wird_verkauft`, `ist_exemplar_von`, `geh
 
 Auf der Profilseite werden die eigenen Kontodaten und alle besessenen Skins angezeigt.
 
-## Auführen der App
+## Ausführen der App
 
 **Wichtig:** Testet dass folgende Schritte funktionieren:
 

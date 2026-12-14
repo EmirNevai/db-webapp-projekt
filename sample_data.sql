@@ -1,7 +1,7 @@
 -- ==========================================
 -- SQL DML Statements
 -- ==========================================
--- Erstellt mit KI
+-- Beispieldaten wurde mit KI erstellt
 -- Beispieldaten: Seltenheiten, Waffen, Skins, Accounts, Inventar, Angebote und Beziehungen
 
 -- Seltenheiten
